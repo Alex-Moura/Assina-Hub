@@ -21,6 +21,12 @@ spring:
     locations: classpath:db/migration
     validate-on-migrate: true
 
+assinahub:
+  auth:
+    jwt-secret: ${JWT_SECRET}
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
+
 server:
   port: ${SERVER_PORT:8080}
   error:

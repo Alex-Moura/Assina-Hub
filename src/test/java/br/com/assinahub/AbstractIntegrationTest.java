@@ -6,17 +6,13 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/**
- * Base dos testes de integração.
- *
- * <p>Sobe um PostgreSQL real via Testcontainers e o Spring Boot é apontado para ele pelo
- * {@code @ServiceConnection} — não há H2 em nenhum perfil de teste.
- */
-@SpringBootTest
+@SpringBootTest(properties = "assinahub.auth.jwt-secret=" + AbstractIntegrationTest.JWT_SECRET)
 @Testcontainers
 public abstract class AbstractIntegrationTest {
 
-    static final String POSTGRES_IMAGE = "postgres:17-alpine";
+    static final String JWT_SECRET = "integration-test-secret-with-at-least-32-bytes";
+
+    private static final String POSTGRES_IMAGE = "postgres:17-alpine";
 
     @Container
     @ServiceConnection
