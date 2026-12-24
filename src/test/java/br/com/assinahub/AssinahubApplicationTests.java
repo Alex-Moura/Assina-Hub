@@ -1,13 +1,13 @@
 package br.com.assinahub;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class AssinahubApplicationTests {
+@DisplayName("Contexto da aplicação")
+class AssinahubApplicationTests extends AbstractIntegrationTest {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    @DisplayName("carrega com banco PostgreSQL e migrations aplicadas")
+    void contextLoads() {
+    }
 }
