@@ -15,11 +15,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 
-/**
- * Base das entidades persistidas: identificador e campos de auditoria.
- *
- * <p>{@code created_at} e {@code updated_at} são preenchidos pelo Spring Data JPA, sempre em UTC.
- */
 @Getter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
